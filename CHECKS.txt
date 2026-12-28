@@ -1,0 +1,45 @@
+Blender 4.5.18 LTS | EEVEE | Windows x64 / 2026-12-27
+blender -b --factory-startup --disable-autoexec 01_project/PITBOX.blend --python-exit-code 13 -t 5 --python 01_project/verify.py -- images
+PASS 01 timeline and units
+SETTINGS PNG 16 RGB 1280 720 100 BLENDER_EEVEE_NEXT 8 Standard //..\04_render\SH01\####
+PASS 02 RGB16 and EEVEE settings
+PASS 03 self contained and keyed
+PASS 04 bound cameras vs shotlist
+PASS 05 four 15-bone rigs with bound geometry
+META 2522 48 57 720 [] (0.003999025095254183, 'FN', 444, 'R') (0.024984889443781244, 'RN', 315) (0.3410000205039978, 'FF', 1)
+READ [(1, 'CAM_SH01', [-17.4, 0.0, -0.903, -1.465]), (135, 'CAM_SH01', [0.0, 0.0, -0.903, -1.465]), (174, 'CAM_SH01', [0.0, 0.102, -0.903, -1.465]), (181, 'CAM_SH02', [0.0, 0.102, -0.903, -1.465]), (260, 'CAM_SH02', [0.0, 0.102, -0.9378, -1.465]), (330, 'CAM_SH02', [0.0, 0.102, -1.465, -1.465]), (361, 'CAM_SH03', [0.0, 0.102, -1.465, -1.465]), (396, 'CAM_SH03', [0.0, 0.102, -1.465, -1.465]), (450, 'CAM_SH03', [0.0, 0.102, -1.465, -1.4302]), (478, 'CAM_SH03', [0.0, 0.102, -1.465, -0.903]), (541, 'CAM_SH04', [0.0, 0.102, -1.465, -0.903]), (598, 'CAM_SH04', [0.0, 0.0, -1.465, -0.903]), (606, 'CAM_SH04', [0.0, 0.0, -1.465, -0.903]), (720, 'CAM_SH04', [21.38, 0.0, -1.465, -0.903])]
+EXTREMES [(10.989093063180807, 390, 'RIG_FF upper_arm.R'), (10.861814195544913, 389, 'RIG_FF upper_arm.R'), (10.826974254362323, 396, 'RIG_RF upper_arm.R'), (10.73244614379664, 395, 'RIG_RF upper_arm.R')] [(0.12934920077252968, 369, 'RIG_FN shoe.R'), (0.1293490854422476, 377, 'RIG_RN shoe.R'), (0.1293488533346785, 374, 'RIG_FF shoe.R'), (0.12934851113556858, 380, 'RIG_RF shoe.R')]
+CATCH (1.897076423506683e-06, 329, 'FF', 'L') 1440 TIP (1.1920928955078125e-07, 543, 'RN') 256 GUN (1.4308218817898993e-06, 206, 'FF') HUB (1.9082797281243946e-06, 716, 3) ANGLE (2.433776852939218e-06, 718, 'RN') CLEAR (2.701782703399658, 605, 3)
+PASS 06 two hands on used and fresh wheel at four stations
+PASS 07 grip, impact wrench and axle alignment
+PASS 08 wheels mounted, stored and rolling
+PASS 09 stopped, lifted, released on green after crew pulls back
+PASS 10 four camera moves, overhead crew and car framing
+PASS 11 helmet distance, soles and motion continuity
+PASS 12 720 numbered RGB16 PNG frames
+VERIFIED PITBOX
+-- test-short [expected exit code 13]
+RuntimeError: 01 timeline and units
+-- test-format [expected exit code 13]
+RuntimeError: 02 RGB16 and EEVEE settings
+-- test-cut [expected exit code 13]
+RuntimeError: 04 bound cameras vs shotlist
+-- test-grip [expected exit code 13]
+RuntimeError: 06 two hands on used and fresh wheel at four stations
+-- test-socket [expected exit code 13]
+RuntimeError: 07 grip, impact wrench and axle alignment
+-- test-light [expected exit code 13]
+RuntimeError: 09 stopped, lifted, released on green after crew pulls back
+
+FFmpeg 7.1
+python 05_edit/encode.py ffmpeg
+DECODE PITBOX.mp4 1280 720 30.0 s 12884313
+DECODE SH01_proxy.mp4 640 180 7.5 s 458649
+SHEET SH01 ['0001.png', '0090.png', '0180.png']
+DECODE SH02_proxy.mp4 640 180 7.5 s 484191
+SHEET SH02 ['0181.png', '0270.png', '0360.png']
+DECODE SH03_proxy.mp4 640 180 7.5 s 422463
+SHEET SH03 ['0361.png', '0450.png', '0540.png']
+DECODE SH04_proxy.mp4 640 180 7.5 s 517290
+SHEET SH04 ['0541.png', '0630.png', '0720.png']
+FINISHED

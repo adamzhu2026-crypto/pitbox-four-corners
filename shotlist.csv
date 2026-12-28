@@ -1,0 +1,5 @@
+shot,name,frame_in,frame_out,frames,camera,lens_in_mm,lens_out_mm
+SH01,Hit the marks,1,180,180,CAM_SH01,33.0,30.0
+SH02,Four corners,181,360,180,CAM_SH02,33.0,26.0
+SH03,New rubber,361,540,180,CAM_SH03,28.0,31.0
+SH04,Clear the lane,541,720,180,CAM_SH04,27.0,31.0
